@@ -1,0 +1,157 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: light;
+    --color-canvas: #F6F5F1;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #EFEDE7;
+    --color-ink: #161513;
+    --color-muted: #6B675F;
+    --color-accent: #161513;
+    --color-line: #E5E2DA;
+}
+
+@layer base {
+    html {
+        font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+        background-color: var(--color-canvas);
+    }
+
+    body {
+        @apply bg-canvas text-ink antialiased;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        @apply transition-colors duration-200;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+
+    ::selection {
+        background-color: var(--color-ink);
+        color: #FFFFFF;
+    }
+}
+
+@layer components {
+    .app-card {
+        @apply rounded-3xl bg-surface p-5;
+    }
+
+    .app-card-soft {
+        @apply rounded-3xl bg-surface-soft p-5;
+    }
+
+    .app-card-dark {
+        @apply rounded-3xl bg-ink p-5 text-white;
+    }
+
+    .app-button-primary {
+        @apply inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-stone-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .app-button-secondary {
+        @apply inline-flex min-h-12 items-center justify-center rounded-full bg-surface-soft px-5 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:cursor-not-allowed disabled:opacity-50;
+    }
+
+    .app-input {
+        @apply mt-1 min-h-12 w-full rounded-2xl border-line bg-white px-4 py-3 text-ink placeholder:text-muted focus:border-ink focus:ring-ink;
+    }
+
+    .app-tabs {
+        @apply flex items-center gap-1 rounded-full bg-surface-soft p-1;
+    }
+
+    .app-tab {
+        @apply inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:text-ink;
+    }
+
+    .app-tab-active {
+        @apply bg-white text-ink;
+        box-shadow: 0 1px 3px rgb(22 21 19 / 8%);
+    }
+
+    .welcome-surface {
+        isolation: isolate;
+        background-color: #161513;
+        background-image:
+            radial-gradient(ellipse at 78% 12%, rgb(120 113 98 / 28%), transparent 34%),
+            radial-gradient(ellipse at 12% 58%, rgb(74 70 61 / 32%), transparent 38%),
+            linear-gradient(145deg, #24221e 0%, #161513 48%, #0e0d0b 100%);
+    }
+
+    .welcome-orbit {
+        position: relative;
+    }
+
+    .welcome-orbit::before,
+    .welcome-orbit::after {
+        position: absolute;
+        content: '';
+        border-radius: 9999px;
+        pointer-events: none;
+    }
+
+    .welcome-orbit::before {
+        width: 11rem;
+        height: 11rem;
+        border: 1px solid rgb(255 255 255 / 12%);
+        transform: rotate(-24deg) scaleX(1.35);
+    }
+
+    .welcome-orbit::after {
+        width: 8rem;
+        height: 8rem;
+        background: rgb(255 255 255 / 4%);
+        filter: blur(1.5rem);
+    }
+
+    .fade-up-enter-active,
+    .fade-up-leave-active {
+        transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .fade-up-enter-from,
+    .fade-up-leave-to {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+}
+
+#app main :is(section, article, div)[class*='border-stone-200'][class*='bg-white'],
+#app main :is(section, article, div)[class*='border-dashed'][class*='bg-white'] {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+#app main :is(section, article, div)[class*='rounded-2xl'] {
+    border-radius: 1.5rem;
+}
+
+#app main :is(button, a)[class*='bg-teal-700'],
+#app main :is(button, a)[class*='bg-teal-800'] {
+    min-height: 3rem;
+    border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
