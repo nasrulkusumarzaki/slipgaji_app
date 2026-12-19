@@ -11,6 +11,8 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\SlipController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -50,6 +52,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::get('/_cron', function (\Illuminate\Http\Request $request) {
+    abort_unless(
+        filled(env('CRON_SECRET')) && hash_equals((string) env('CRON_SECRET'), (string) $request->bearerToken()),
+        404
+    );
+    Artisan::call('slip:harian');
+    Artisan::call('pengingat:proses');
+    return 'ok';
 });
 
 require __DIR__.'/auth.php';
